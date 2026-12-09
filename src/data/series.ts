@@ -32,7 +32,7 @@ export interface Series {
 export const series: Series[] = [
   {
     slug: 'synapse',
-    featured: true,
+    featured: false,
     planned: 7,
     featuredPiece: 'synapse-finished-second-brain-symfony-ai',
     kicker: '// SERIES',
