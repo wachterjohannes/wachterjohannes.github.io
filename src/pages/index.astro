@@ -21,7 +21,21 @@ const seriesPublished = featuredSeries ? featuredSeries.pieces.filter((pc) => pu
 const posts = allPosts.filter((p) => !seriesIds.has(p.id));
 const featured = featuredSeries ? null : posts.find((p) => !p.data.skipFeatured);
 // Capped so the home page stays a front page, not the archive; /blog has everything.
-const latest = posts.filter((p) => p !== featured).slice(0, 5);
+// A series flagged `collapsed` shows up in Latest as one card, at the place of its newest
+// piece, and its other pieces stay out. Unlike `featured` it does not take the Featured slot.
+const collapsedSeries = allSeries.filter((s) => s.collapsed && !s.hidden && !s.featured);
+const collapsedOf = (id: string) => collapsedSeries.find((s) => s.pieces.some((pc) => pc.slug === id));
+const seen = new Set<string>();
+const latestItems: Array<{ post?: typeof posts[number]; series?: (typeof allSeries)[number] }> = [];
+for (const p of posts.filter((p) => p !== featured)) {
+  const cs = collapsedOf(p.id);
+  if (!cs) { latestItems.push({ post: p }); continue; }
+  if (seen.has(cs.slug)) continue;
+  seen.add(cs.slug);
+  latestItems.push({ series: cs });
+}
+const latest = latestItems.slice(0, 5);
+const countPublished = (s: (typeof allSeries)[number]) => s.pieces.filter((pc) => publishedIds.has(pc.slug)).length;
 
 // The topic hubs, so a first-time visitor sees what the writing is about, not only what came last.
 const topics = allSeries.filter((s) => !s.hidden);
@@ -118,9 +132,13 @@ const description =
     <section class="content">
       <div class="section-head" style="margin-top: var(--space-6)"><span class="kicker">// LATEST</span><span class="rule"></span></div>
       <div class="stack">
-        {latest.map((p) => (
-          <Card kicker={p.data.category} title={p.data.title} meta={meta(p)} href={`/blog/${p.id}/`}>
-            {p.data.description}
+        {latest.map((item) => item.series ? (
+          <Card kicker={item.series.kicker} title={item.series.title} meta={`${countPublished(item.series)} of ${item.series.planned ?? item.series.pieces.length} parts out`} href={`/${item.series.slug}/`}>
+            {item.series.tagline}
+          </Card>
+        ) : (
+          <Card kicker={item.post!.data.category} title={item.post!.data.title} meta={meta(item.post!)} href={`/blog/${item.post!.id}/`}>
+            {item.post!.data.description}
           </Card>
         ))}
       </div>
