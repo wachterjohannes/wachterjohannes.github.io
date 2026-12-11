@@ -2,7 +2,7 @@
 title: "Symfony AI & MCP Hackathon: the results"
 description: "78 projects, 69 judged. What the Symfony AI & MCP Hackathon produced, and the idea about agent-readable Symfony I took away from it."
 pubDate: 2026-12-10
-category: "// PERSONAL"
+category: "// SYMFONY AI"
 readingTime: "2 min"
 heroImage: "/images/posts/symfony-ai-mcp-hackathon-results-header.png"
 heroAlt: "Title card: The results. 78 projects, 69 judged by five jurors, and one idea worth keeping."
