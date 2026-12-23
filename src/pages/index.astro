@@ -82,6 +82,16 @@ const description =
     </div>
   </section>
 
+  <!-- Season greeting. Removes itself after 6 January 2027, delete the block when convenient. -->
+  <section class="content block" id="season-greeting">
+    <div class="section-head"><span class="kicker">// HAPPY HOLIDAYS</span><span class="rule"></span></div>
+    <p>2026 was a great and slightly crazy year, and an exhausting one. Thank you to everyone who built things with me, reviewed them or told me what did not work.</p>
+    <p>I wish you quiet holidays with the people you like and a good start to 2027.</p>
+  </section>
+  <script is:inline>
+    if (Date.now() > Date.parse('2027-01-07T00:00:00+01:00')) document.getElementById('season-greeting').remove();
+  </script>
+
   {featuredSeries && (
     <section class="content block">
       <div class="section-head"><span class="kicker">// FEATURED SERIES</span><span class="rule"></span></div>
